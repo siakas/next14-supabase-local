@@ -4,9 +4,9 @@ import prisma from "@/lib/prismaClient"
 // データ更新用 API
 export async function POST(
   req: Request,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> },
 ) {
-  const id = params.id
+  const { id } = await params
   const { username, title, content } = await req.json()
 
   const postById = await prisma.post.update({

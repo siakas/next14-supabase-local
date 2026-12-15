@@ -1,8 +1,12 @@
 import Link from "next/link"
 import { fetchPostById } from "@/lib/postHandlers"
 
-const PostByIdPage = async ({ params }: { params: { id: number } }) => {
-  const post = await fetchPostById(params.id)
+const PostByIdPage = async ({
+  params,
+}: {
+  params: Promise<{ id: number }>
+}) => {
+  const post = await fetchPostById((await params).id)
   const { title, content, username } = post
 
   return (
