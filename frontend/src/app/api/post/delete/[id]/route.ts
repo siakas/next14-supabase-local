@@ -4,9 +4,9 @@ import prisma from "@/lib/prismaClient"
 // データ削除用 API
 export async function POST(
   req: Request,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> },
 ) {
-  const id = params.id
+  const { id } = await params
   const postById = await prisma.post.delete({
     where: {
       id: parseInt(id),
